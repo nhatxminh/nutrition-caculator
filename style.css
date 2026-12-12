@@ -38,7 +38,8 @@ details .buttons { margin-top: 28px; }
 .btn-secondary { background: #fff; color: var(--accent); border-color: var(--accent); }
 .btn-secondary:hover { background: #eef5fc; }
 .file-field { font-weight: 600; flex-basis: 100%; margin-top: 8px; }
-.file-field input { font-weight: normal; padding: 8px; }
+.file-field { min-width: 0; max-width: 100%; }
+.file-field input { font-weight: normal; padding: 8px; width: 100%; min-width: 0; max-width: 100%; height: auto; font-size: 16px; }
 table { border-collapse: collapse; width: 100%; margin: 6px 0; }
 th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: right; }
 th:first-child, td:first-child { text-align: left; }
