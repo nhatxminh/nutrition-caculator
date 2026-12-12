@@ -261,6 +261,12 @@ function init() {
   if (loadError) showMsg('Cài đặt đã lưu không hợp lệ, dùng mặc định. ' + loadError, true);
 
   $('age').addEventListener('change', syncActivity);
+  $('ageText').addEventListener('input', () => {
+    const n = Number($('ageText').value);
+    $('age').value = Number.isInteger(n) && n >= 1 && n <= 18 ? String(n) : '';
+    renderChoices();
+    syncActivity();
+  });
   $('calcBtn').onclick = calculate;
   $('clearResultBtn').onclick = () => { $('result').hidden = true; $('resultBody').innerHTML = ''; };
   $('reqBtn').onclick = () => { $('target').value = ''; calculate(); };
