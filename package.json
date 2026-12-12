@@ -1,0 +1,8 @@
+{
+  "name": "nutrition-calculator",
+  "private": true,
+  "description": "Static guide for a doctor to plan a child's daily food portions.",
+  "scripts": {
+    "test": "node tests/calc.test.js"
+  }
+}

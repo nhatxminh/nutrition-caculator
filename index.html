@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công cụ tính khẩu phần dinh dưỡng</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Công cụ tính khẩu phần dinh dưỡng</h1>
+  <p class="note">Công cụ hỗ trợ bác sĩ. Bác sĩ quyết định cuối cùng.</p>
+  <p id="customFlag" class="flag" hidden>Đang dùng cài đặt tùy chỉnh.</p>
+  <p id="msg" class="msg" hidden></p>
+
+  <section class="panel-card">
+    <h2>Thông tin</h2>
+    <form id="form" onsubmit="return false">
+      <div class="field-row">
+        <div class="field-label">Giới tính</div>
+        <div class="field-control">
+          <div class="chips" data-choice="sex"></div>
+          <input type="hidden" id="sex" value="male">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Tuổi (năm, 1–18)</div>
+        <div class="field-control">
+          <div class="chips chips-9" data-choice="age"></div>
+          <input type="hidden" id="age" value="">
+        </div>
+      </div>
+      <div class="field-row">
+        <label class="field-label" for="weight">Cân nặng</label>
+        <div class="field-control">
+          <span class="input-unit"><input id="weight" type="number" step="0.1" min="0"><span>kg</span></span>
+        </div>
+      </div>
+      <div class="field-row">
+        <label class="field-label" for="height">Chiều cao</label>
+        <div class="field-control">
+          <span class="input-unit"><input id="height" type="number" step="0.1" min="0"><span>cm</span></span>
+        </div>
+      </div>
+      <div class="field-row" id="activityWrap">
+        <div class="field-label">Mức vận động</div>
+        <div class="field-control">
+          <div class="chips" data-choice="activity"></div>
+          <input type="hidden" id="activity" value="inactive">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Số bữa phụ</div>
+        <div class="field-control">
+          <div class="chips" data-choice="snacks"></div>
+          <input type="hidden" id="snacks" value="1">
+        </div>
+      </div>
+      <div class="field-row">
+        <label class="field-label" for="target">Năng lượng mục tiêu</label>
+        <div class="field-control">
+          <span class="input-unit"><input id="target" type="number" min="0"><span>kcal/ngày</span></span>
+        </div>
+      </div>
+      <div class="buttons">
+        <button id="calcBtn" type="button" class="btn btn-primary">Tính</button>
+        <button id="reqBtn" type="button" class="btn btn-secondary">Tự tính năng lượng mục tiêu</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="result" class="panel-card result-card" hidden>
+    <div class="result-head">
+      <h2>Kết quả</h2>
+      <button id="clearResultBtn" type="button" class="btn btn-danger">Xóa kết quả</button>
+    </div>
+    <div id="resultBody"></div>
+  </section>
+
+  <details id="settings">
+    <summary>Cài đặt bác sĩ</summary>
+    <p class="note">Sửa tỷ lệ và năng lượng mỗi gam. Nhấn Lưu để áp dụng. Cài đặt lưu trên thiết bị này.</p>
+    <div id="editor"></div>
+    <div class="buttons">
+      <button id="saveBtn" type="button" class="btn btn-primary">Lưu</button>
+      <button id="cancelBtn" type="button" class="btn btn-secondary">Hủy thay đổi</button>
+      <button id="resetBtn" type="button" class="btn btn-secondary">Khôi phục mặc định</button>
+      <button id="exportBtn" type="button" class="btn btn-secondary">Xuất cài đặt (JSON)</button>
+      <label class="file-field">Nhập cài đặt (JSON)
+        <input id="importFile" type="file" accept="application/json">
+      </label>
+    </div>
+  </details>
+</main>
+<script src="js/config.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
